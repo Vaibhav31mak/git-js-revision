@@ -1,0 +1,50 @@
+<html>
+    <head>
+        <title>
+            Test
+        </title>
+    </head>
+    <body>
+        <div id="container">
+            <button id="btn">Click</button>
+        </div>
+    </body>
+</html>
+<script>
+    let container=document.getElementById("container");
+    let btn=document.getElementById("btn");
+    function CreateFlag(){
+        let flag=0;
+        flag=0;
+        this.flag=0;
+        // static count=0;
+        function fun(){
+            console.log("fun", this);
+        }
+        this.getFlag = function(){
+            console.log(this);
+            fun();
+            return flag;
+        }
+        this.toggleFlag = function(){
+            flag=!flag;
+        }
+    };
+    let myFlag = new CreateFlag();
+    let newFlag = new CreateFlag();
+    myFlag.flag=5;
+    console.log(myFlag.flag);
+    console.log("this is " + newFlag.this);
+    btn.addEventListener("click",()=>{
+        if(myFlag.getFlag()==0){
+            let para=document.createElement("p");
+            para.innerHTML="para";
+            container.appendChild(para);
+        }
+        else{
+            // container.lastChild.remove();
+            container.children[container.children.length - 1].remove();
+        }
+        myFlag.toggleFlag();
+    })
+</script>
