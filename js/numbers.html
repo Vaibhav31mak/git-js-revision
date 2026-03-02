@@ -1,0 +1,63 @@
+<html>
+    <head>
+        <title>Numbers</title>
+    </head>
+    <body>
+        <div class="number" id="number">
+        </div>
+        <div>
+            <input type="number" id="count">
+            <button id="btn">Click Me!</button>
+        </div>  
+    </body>
+</html> 
+
+<script>
+    function CreateCounter(){
+        let count=0;
+        this.getCounter = ()=>{
+            return count;
+        }
+        this.setCounter = (c)=>{
+            if(c<=0){
+                console.log("setCount should be greater than 0");
+            }
+            count=c;
+        }
+        this.decreaseCounter = ()=>{
+            count--;
+        }
+    }
+    function createEventListeners(){
+        let btn = document.getElementById("btn");
+        let timer=null;
+        btn.addEventListener("click",()=>{
+            if(timer!=null){
+                clearInterval();
+                timer=null;
+            }
+            let countValue = document.getElementById("count").value;
+            let counter= new CreateCounter();
+            counter.setCounter(countValue);
+            number.innerHTML="1";
+            timer = setInterval(()=>{
+                console.log(counter.getCounter());
+                let number=document.getElementById("number");
+                counter.decreaseCounter();
+                if(counter.getCounter()<=0){
+                    if(number.innerHTML=="1"){
+                        number.innerHTML="2";
+                    }
+                    else if(number.innerHTML=="2"){
+                        number.innerHTML="3";
+                    }
+                    else{
+                        number.innerHTML="1"
+                    }
+                    counter.setCounter(countValue);
+                }
+            },1000)
+        })
+    }
+    createEventListeners();
+</script>

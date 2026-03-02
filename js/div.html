@@ -1,0 +1,46 @@
+<html>
+    <head>
+        <title>Div</title>
+    </head>
+    <body>
+        <div class="container" id="container"></div>
+        <button id="up">Up</button>
+        <button id="down">Down</button>
+        <button id="left">Left</button>
+        <button id="right">Right</button>
+    </body>
+</html>
+
+<style>
+    .container{
+        padding: 50px;
+        border: 2px solid black;
+        width: 50px;
+        position: relative;
+    }
+</style>
+
+<script>
+    let up=document.getElementById("up");
+    let down=document.getElementById("down");
+    let left=document.getElementById("left");
+    let right=document.getElementById("right");
+    let div=document.getElementById("container");
+    let x=0,y=0;
+    up.addEventListener("click",()=>{
+        x-=10;
+        div.style.top=x+"px";
+    })
+    down.addEventListener("click",()=>{
+        x+=10;
+        div.style.top=x+"px";
+    })
+    left.addEventListener("click",()=>{
+        y-=10;
+        div.style.left=y+"px";
+    })
+    right.addEventListener("click",()=>{
+        y+=10;
+        div.style.left=y+"px";
+    })
+</script>
